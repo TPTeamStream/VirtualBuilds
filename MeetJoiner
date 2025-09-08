@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Meet Joiner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 2rem;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container space-y-6">
+        <h1 class="text-3xl font-bold">Join a Google Meet</h1>
+        
+        <p class="text-gray-600">Enter your Google Meet code below to join the meeting. This tool will redirect you to the meeting, after which you can use the UI remover bookmarklet to hide the panels.</p>
+
+        <div class="flex flex-col items-center space-y-4">
+            <input type="text" id="meetCodeInput" placeholder="Enter meeting code" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+            <button id="joinButton" class="w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow hover:bg-blue-700 transition duration-200">Join Meet</button>
+        </div>
+        
+        <div id="message" class="text-sm text-red-500 h-6"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const meetCodeInput = document.getElementById('meetCodeInput');
+            const joinButton = document.getElementById('joinButton');
+            const messageDiv = document.getElementById('message');
+
+            // Event listener for the button click
+            joinButton.addEventListener('click', () => {
+                const meetCode = meetCodeInput.value.trim();
+                
+                if (meetCode === '') {
+                    messageDiv.textContent = 'Please enter a meeting code.';
+                    return;
+                }
+
+                // Construct the Google Meet URL
+                const meetUrl = `https://meet.google.com/${meetCode}`;
+                
+                // Redirect the user to the new URL
+                window.location.href = meetUrl;
+            });
+
+            // Allow hitting Enter key to trigger the button
+            meetCodeInput.addEventListener('keypress', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault(); // Prevents the default action (e.g., form submission)
+                    joinButton.click();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
